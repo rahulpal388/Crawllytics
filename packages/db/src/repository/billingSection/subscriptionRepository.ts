@@ -6,13 +6,14 @@ export const subscriptionRepository = {
     addSubscription,
     getSubscriptionByUserId,
     getActiveByUserId,
-    updateById
+    updateById,
+    updateByPlanId
 }
 
 
 
-async function addSubscription(subscription: SubscriptionSchemaType) {
-    return SubscriptionModel.create(subscription);
+async function addSubscription(subscription: SubscriptionSchemaType, session?: mongoose.ClientSession) {
+    return SubscriptionModel.create(subscription, { session });
 }
 
 async function getSubscriptionByUserId(userId: mongoose.Types.ObjectId) {
@@ -32,6 +33,10 @@ async function getActiveByUserId(userID: mongoose.Types.ObjectId) {
 }
 
 
-async function updateById(subscriptionId: mongoose.Types.ObjectId, changes: Partial<SubscriptionSchemaType>) {
-    return SubscriptionModel.findByIdAndUpdate(subscriptionId, changes, { new: true }).lean();
+async function updateById(subscriptionId: mongoose.Types.ObjectId, changes: Partial<SubscriptionSchemaType>, session?: mongoose.ClientSession) {
+    return SubscriptionModel.findByIdAndUpdate(subscriptionId, changes, { new: true, session }).lean();
+}
+
+async function updateByPlanId(planId: mongoose.Types.ObjectId, changes: Partial<SubscriptionSchemaType>, session?: mongoose.ClientSession) {
+    return SubscriptionModel.updateMany({ planId: planId }, changes, { session });
 }

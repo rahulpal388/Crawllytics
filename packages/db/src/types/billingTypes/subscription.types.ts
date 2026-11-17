@@ -3,9 +3,11 @@ import { Types } from "mongoose";
 
 export enum SubscriptionStatus {
   ACTIVE = "active",
-  CANCELED = "canceled",
-  UNACTIVE = "unactive",
+  TRIALING = "trialing",
+  PAST_DUE = "past_due",
   INCOMPLETE = "incomplete",
+  CANCELED = "canceled",
+  EXPIRED = "expired",
   REPLACED = "replaced",
 }
 
