@@ -3,6 +3,10 @@ import PlansService from "@/module/billings/plans/plans.service.js";
 import { PRODUCTION_PLANS } from "@/module/billings/plans/production.plan.js";
 import { SELF_HOSTED_PLANS } from "@/module/billings/plans/self_host.plan.js";
 
+
+/*
+ * This function seeds the database with the appropriate plans based on the deployment mode.
+ */
 export async function seedPlans() {
   try {
     if (env.DEPLOYMENT_MODE === "production") {

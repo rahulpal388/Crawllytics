@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import "./responseExtension.js"
 import helmet from "helmet";
 import cors from "cors";
 import compression from "compression";
@@ -14,6 +15,7 @@ import cookieParser from "cookie-parser";
 
 export const env = ValidateEnv();
 export const app = express();
+
 
 app.use(cookieParser());
 

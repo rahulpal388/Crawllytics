@@ -9,10 +9,11 @@ export class AppError<K extends ApiErrorCode = ApiErrorCode> extends Error {
     public readonly statusCode: number,
     message: string,
     public readonly data?: ApiErrorDataMap[K],
+    options?: ErrorOptions,
   ) {
-    super(message);
-    this.name = "AppError";
+    super(message, options);
+    this.name = new.target.name;
 
-    // Error.captureStackTrace(this, AppError);
+    Error.captureStackTrace(this, AppError);
   }
 }

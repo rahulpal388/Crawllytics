@@ -1,5 +1,4 @@
 import { AppError } from "@/shared/error/appError.js";
-import { ApiErrorCode, ErrorVariant } from "@repo/contracts/apiContracts/error/errorTemplets.types";
 import { ZodError } from "zod";
 
 export const ApiError = {
